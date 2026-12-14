@@ -1,0 +1,14 @@
+# TEAM
+    Developer: Souvik Das
+    Role: Frontend Developer & ML Engineer
+    Location: Kolkata, India
+    Contact: +91 7076350459
+    Twitter: @souvik_1210
+    LinkedIn: /in/souvik-das-597a0b300
+
+# SITE
+    Last update: 2026-07-03
+    Language: English
+    Doctype: HTML5
+    IDE: Visual Studio Code
+    Built with: React, Vite, Tailwind CSS, Framer Motion

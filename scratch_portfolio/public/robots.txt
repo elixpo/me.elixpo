@@ -1,0 +1,41 @@
+# ============================================
+# Robots.txt for Souvik Das Portfolio
+# https://souvikdasportfolio.vercel.app
+# ============================================
+
+User-agent: *
+Allow: /
+
+# Because this is a static React/Vite SPA, all routes are public.
+# There are no backend or Next.js directories to block.
+
+# AI Crawlers (Allow)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# Sitemap
+Sitemap: https://souvikdasportfolio.vercel.app/sitemap.xml
+
+# Host
+Host: https://souvikdasportfolio.vercel.app

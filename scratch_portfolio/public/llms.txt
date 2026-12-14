@@ -1,0 +1,15 @@
+User-Agent: *
+Allow: /
+
+Site: https://souvikdasportfolio.vercel.app/
+Owner: Souvik Das
+Description: Personal portfolio of Souvik Das, a Frontend Developer & ML Engineer from Kolkata. Features projects, blogs, skills, and professional experience.
+
+# Technical Details
+Stack: React 19, Tailwind CSS v4, Framer Motion, Vite
+Focus Areas: Frontend Development, Machine Learning, Web Development, UI/UX Design
+
+# Professional Information
+Email: dasouvik122005@gmail.com
+LinkedIn: https://www.linkedin.com/in/souvik-das-597a0b300/
+GitHub: https://github.com/dasouvik122005
