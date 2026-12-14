@@ -29,21 +29,12 @@
       "Linux",
       "MongoDB",
       "Power BI"
-    ],
-    "images": {
-      "portrait": "/assets/souvik/punchlineSection/souvik.webp",
-      "landscape": "/assets/souvik/punchlineSection/souvik.webp"
-    }
+    ]
   },
   "websiteSection": {
     "designedBy": "This portfolio showcases my projects, technical skills, and experience in frontend development and ML.",
     "futurePlans": "I aim to deepen my expertise in system design, scalable architectures, and AI-powered applications.",
-    "codeStory": "My journey in tech started with curiosity about how things work. Over time, it evolved into building real-world applications and exploring cutting-edge technologies.",
-    "images": {
-      "owl": "/assets/souvik/websiteSection/hz-owl1.webp",
-      "humanThink": "/assets/souvik/websiteSection/human-think1.webp",
-      "seal": "/assets/souvik/websiteSection/sq-seal1.webp"
-    }
+    "codeStory": "My journey in tech started with curiosity about how things work. Over time, it evolved into building real-world applications and exploring cutting-edge technologies."
   },
   "techSection": {
     "heading": "TECH STACK",
@@ -62,11 +53,6 @@
       { "label": "Talks", "caption": "Speaking & sessions", "href": "talks" },
       { "label": "Writing", "caption": "Notes & blog posts", "href": "blogs" },
       { "label": "Papers", "caption": "Research & publications", "href": "publications" }
-    ],
-    "images": {
-      "wand": "/assets/souvik/techTracks/wand-1.webp",
-      "landscape": "/assets/souvik/techTracks/hz-image1.webp",
-      "banner": "/assets/souvik/hrz-image1.webp"
-    }
+    ]
   }
 }
