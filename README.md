@@ -156,6 +156,8 @@ source is MIT.
 
 ### Add your portfolio
 
+Everyone with a portfolio is listed in [MEMBERS.md](MEMBERS.md), which updates itself when a portfolio is merged.
+
 Anyone can add a page with one pull request: me.elixpo.com is built in the
 open, and adding your portfolio is a contribution in itself. Follow
 [CONTRIBUTING.md](CONTRIBUTING.md#add-your-portfolio) or the guide at
