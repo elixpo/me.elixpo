@@ -99,7 +99,8 @@ export default function BuildPage() {
           <p className="portfolio-eyebrow">Guide / one pull request</p>
           <h1>Build your own <em>portfolio.</em></h1>
           <p className="portfolio-lede">
-            Every page on me.elixpo.com is a folder of JSON files and a few photos in a public repository. Add yours
+            Every page on me.elixpo.com is a folder of JSON files and a few photos in a public repository. Elixpo
+            members, and contributors with at least one merged pull request in an Elixpo repository, can add theirs
             with one pull request, and it sits next to the people you build with.
           </p>
           <div className="portfolio-actions">
