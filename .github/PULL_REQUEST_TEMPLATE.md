@@ -7,6 +7,5 @@
 - [ ] Images are WebP in `public/assets/<slug>/`, including `about/landing-card.webp`
 - [ ] Every page in my menu works at `localhost:3000/<slug>`
 - [ ] Only my own details, real links, and images I have the right to publish
-- [ ] Link to one of my merged Elixpo pull requests (contributors): 
 
 <!-- Post this PR in #review-requests on Discord: https://discord.gg/j22vEqEy4b -->

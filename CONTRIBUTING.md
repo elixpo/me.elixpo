@@ -7,9 +7,8 @@ every Elixpo repository.
 
 ## Add your portfolio
 
-Anyone who builds with Elixpo can have a page on me.elixpo.com: members, and
-contributors with at least one merged pull request in an Elixpo repository.
-It takes one pull request. The illustrated guide is at
+Anyone can have a page on me.elixpo.com. Elixpo is built in the open, and
+adding your portfolio is itself a contribution. It takes one pull request. The illustrated guide is at
 [me.elixpo.com/build](https://me.elixpo.com/build).
 
 1. Fork this repository, then `npm install` and `npm run dev`
