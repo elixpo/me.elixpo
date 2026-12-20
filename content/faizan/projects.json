@@ -1,0 +1,96 @@
+{
+  "heading": "PROJECTS",
+  "description": "Selected full-stack web products, built from the interface through to the data behind it, with source repositories on GitHub and live deployments where available.",
+  "heroImage": "/assets/faizan/projects/stamp-2.webp",
+  "allProjectsUrl": "https://github.com/FaiziNerd?tab=repositories",
+  "projects": [
+    {
+      "name": "HackScout",
+      "displayName": "HackScout",
+      "description": "An event hub for Pakistan's hackathons, conferences, workshops, meetups, and competitions, listed by city. Built with Next.js 16 and TypeScript, with Prisma and Supabase PostgreSQL, Supabase Auth, Resend deadline reminders, and daily GitHub Actions scrapers.",
+      "stars": 1,
+      "url": "https://github.com/FaiziNerd/HackScout",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["nextjs", "typescript", "prisma", "supabase", "events"],
+      "language": "TypeScript"
+    },
+    {
+      "name": "Real-Estate-Project",
+      "displayName": "Havenlane",
+      "description": "A home listing site for sale and rent. Browse and filter listings, compare photos, prices, and amenities, save homes, and contact owners; signed-in owners can publish and manage their own listings. Built with React 19, Vite, Express 5, MongoDB, Firebase Auth, and Cloudinary.",
+      "stars": 0,
+      "url": "https://github.com/FaiziNerd/Real-Estate-Project",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["react", "vite", "express", "mongodb", "real-estate"],
+      "language": "JavaScript"
+    },
+    {
+      "name": "Invoice-and-Payroll-Management-System",
+      "displayName": "Invoice & Payroll Management System",
+      "description": "An invoice and payroll management system built as a Next.js 15 monorepo on Supabase PostgreSQL, with authentication, company-scoped row-level security, and service-role API routes.",
+      "stars": 0,
+      "url": "https://github.com/FaiziNerd/Invoice-and-Payroll-Management-System",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["nextjs", "typescript", "supabase", "postgresql", "payroll"],
+      "language": "TypeScript"
+    },
+    {
+      "name": "URL-Shortner",
+      "displayName": "URL Shortener",
+      "description": "A URL shortener with an Express backend, EJS views, MongoDB storage, JWT and cookie handling, and a live deployment on Vercel.",
+      "stars": 1,
+      "url": "https://github.com/FaiziNerd/URL-Shortner",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["javascript", "express", "mongodb", "ejs", "url-shortener"],
+      "language": "JavaScript"
+    },
+    {
+      "name": "DabaKrShipKaro",
+      "displayName": "Shipped — ShipKaro Community Directory",
+      "description": "A responsive directory of products shipped by the ShipKaro community, built for the ShipKaro Scholarship Challenge with plain HTML, CSS, and JavaScript: search, product-type filters, sorting, and 71 products loaded from JSON.",
+      "stars": 0,
+      "url": "https://github.com/FaiziNerd/DabaKrShipKaro",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["html", "css", "javascript", "directory", "shipkaro"],
+      "language": "CSS"
+    },
+    {
+      "name": "mustaqbil-round2-landing",
+      "displayName": "Mustaqbil — Landing Page",
+      "description": "A landing page for Mustaqbil built with TanStack Start (React 19), Vite, Tailwind CSS v4, and Radix UI.",
+      "stars": 0,
+      "url": "https://github.com/FaiziNerd/mustaqbil-round2-landing",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["tanstack-start", "react", "vite", "tailwindcss", "landing-page"],
+      "language": "TypeScript"
+    },
+    {
+      "name": "Multi-Vendor",
+      "displayName": "Multi-Vendor Storefront",
+      "description": "A multi-vendor marketplace with a React 19 and Vite storefront and an Express backend using MongoDB, JWT authentication, bcrypt password hashing, and email notifications.",
+      "stars": 1,
+      "url": "https://github.com/FaiziNerd/Multi-Vendor",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["react", "vite", "express", "mongodb", "ecommerce"],
+      "language": "JavaScript"
+    },
+    {
+      "name": "Axeom",
+      "displayName": "Axeom Studio Dashboard",
+      "description": "Axeom studio dashboard — a vanilla JavaScript web app with a calculation engine and tests that reconcile studio clients, invoices, and payments from raw data files.",
+      "stars": 0,
+      "url": "https://github.com/FaiziNerd/Axeom",
+      "owner": "FaiziNerd",
+      "ownerLogo": "https://avatars.githubusercontent.com/u/206377103?v=4",
+      "topics": ["javascript", "dashboard", "studio", "data"],
+      "language": "JavaScript"
+    }
+  ]
+}

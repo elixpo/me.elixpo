@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "focusTags": ["Full-Stack", "Product Builder", "Open Source"],
+    "name": "FAIZAN",
+    "headline": "Full-Stack Engineer & Product Builder",
+    "subhead": "I build full-stack web products and ship the code in public on GitHub.",
+    "intro": "I build full-stack web products, from the interface through to the data behind it — including HackScout, Havenlane, an invoice and payroll system, and a multi-vendor storefront.",
+    "credentials": [
+      { "label": "Full-Stack Engineer", "org": "Product Builder & Indie Hacker" },
+      { "label": "Open Source on GitHub", "org": "@FaiziNerd" }
+    ],
+    "ctas": [
+      { "label": "View Work", "href": "projects" },
+      { "label": "Connect", "href": "connect" }
+    ],
+    "portrait": "/assets/faizan/punchlineSection/portrait.webp"
+  },
+  "directions": [
+    {
+      "index": "01",
+      "label": "Build",
+      "title": "Full-stack web products",
+      "description": "From React and Next.js interfaces to Express APIs, Prisma, Supabase, and MongoDB data layers.",
+      "href": "projects"
+    },
+    {
+      "index": "02",
+      "label": "Craft",
+      "title": "From interface to data",
+      "description": "I care about the whole product: the experience, the API behind it, and the data that makes it work.",
+      "href": "about"
+    },
+    {
+      "index": "03",
+      "label": "Collaborate",
+      "title": "Freelance, remote work, and open source",
+      "description": "Open to freelance and remote opportunities, collaborations, and conversations about building products.",
+      "href": "connect"
+    }
+  ],
+  "intro": {
+    "heroName": "FAIZAN",
+    "tagline": "FULL-STACK",
+    "taglineSuffix": "ENGINEER!",
+    "description": "I build full-stack web products, from the interface through to the data behind it, mainly with JavaScript, TypeScript, and React.",
+    "highlights": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "Tailwind CSS",
+      "Prisma",
+      "MongoDB",
+      "Supabase",
+      "Docker",
+      "Vercel"
+    ]
+  },
+  "techSection": {
+    "heading": "TECH STACK",
+    "subheading": "STACK",
+    "description": "Technologies and tools I use to build and ship full-stack web products — from the interface through to the data behind it.",
+    "skills": [
+      { "type": "text", "label": "JavaScript" },
+      { "type": "text", "label": "TypeScript" },
+      { "type": "text", "label": "React" },
+      { "type": "text", "label": "Next.js" },
+      { "type": "text", "label": "Tailwind CSS" },
+      { "type": "text", "label": "Node.js" },
+      { "type": "text", "label": "Express.js" },
+      { "type": "text", "label": "Prisma" },
+      { "type": "text", "label": "MongoDB" },
+      { "type": "text", "label": "Supabase" },
+      { "type": "text", "label": "Redis" },
+      { "type": "text", "label": "Docker" },
+      { "type": "text", "label": "Git & GitHub" },
+      { "type": "text", "label": "Vercel" }
+    ]
+  }
+}

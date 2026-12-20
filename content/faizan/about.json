@@ -1,0 +1,29 @@
+{
+  "intro": {
+    "heading": "FAIZAN",
+    "subheading": "ABOUT!",
+    "description": "I am Faizan Naeem, a full-stack engineer and product builder. I build full-stack web products, from the interface through to the data behind it, working mainly with JavaScript, TypeScript, and React.",
+    "portraitImage": "/assets/faizan/about/portrait.webp"
+  },
+  "fancySection": {
+    "banner": "BUILD. SHIP. LEARN.",
+    "subtitle": "Full-Stack Engineering & Product",
+    "content": "My public work includes HackScout, an event hub for hackathons, conferences, workshops, meetups, and competitions; Havenlane, a home listing site for sale and rent; an invoice and payroll management system; a URL shortener; and a multi-vendor storefront. I work across JavaScript, TypeScript, and React on the front end and Node.js, Express, Prisma, Supabase, MongoDB, and Redis on the back end, and I ship the code on GitHub as FaiziNerd.",
+    "highlights": [
+      "Full-Stack Engineer",
+      "Product Builder",
+      "Indie Hacker",
+      "JavaScript, TypeScript & React"
+    ],
+    "contactNote": "I am open to freelance and remote work, collaborations, and conversations about full-stack products and open source.",
+    "shoutouts": [],
+    "shoutoutText": ""
+  },
+  "images": {
+    "gallery": [
+      "/assets/faizan/about/field.webp",
+      "/assets/faizan/about/sea.webp",
+      "/assets/faizan/about/harbor.webp"
+    ]
+  }
+}
