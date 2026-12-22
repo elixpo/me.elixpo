@@ -361,5 +361,40 @@
       "Elixpo",
       "JIS University"
     ]
+  },
+  "prodipta": {
+    "title": "Prodipta Nayeb — Full-Stack Developer | Elixpo",
+    "description": "Prodipta Nayeb is a full-stack developer building scalable web applications and AI-powered solutions, with a focus on frontend development and machine learning.",
+    "givenName": "Prodipta",
+    "familyName": "Nayeb",
+    "jobTitle": "Full-Stack Developer",
+    "aliases": [
+      "Prodipta",
+      "Alone-Prodipta"
+    ],
+    "keywords": [
+      "full-stack developer",
+      "frontend development",
+      "backend development",
+      "web applications",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Flutter & Dart"
+    ],
+    "knowsAbout": [
+      "Frontend Development",
+      "Backend Development",
+      "Web Applications",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Flutter & Dart"
+    ],
+    "affiliations": [
+      "Elixpo"
+    ]
   }
 }
