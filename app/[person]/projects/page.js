@@ -22,7 +22,7 @@ export default async function ProjectsPage({ params }) {
 
   return <>
     <MemberSectionJsonLd person={person} section="projects" />
-    <PageHero person={person} image={data.heroImage || `/assets/${person}/projects/stamp-2.webp`} imageAlt={`Project archive artwork for ${person}`} eyebrow="Selected engineering work" title="Systems built to be" italic="used and inspected." description={data.description} facts={[{ value: data.projects.length, label: "selected projects" }, { value: languages.size, label: "primary languages" }]} />
+    <PageHero person={person} section="projects" image={data.heroImage} imageAlt={`Project archive artwork for ${person}`} eyebrow="Selected engineering work" title="Systems built to be" italic="used and inspected." description={data.description} facts={[{ value: data.projects.length, label: "selected projects" }, { value: languages.size, label: "primary languages" }]} />
     <PortfolioDataGraphic eyebrow="Project composition" title="The tools behind the systems." description="A compact view of the primary implementation languages represented in this public project record." items={languageMetrics} />
     <section className="portfolio-section project-directory">
       <div className="portfolio-section-heading"><div><p className="portfolio-eyebrow">Public repositories and maintained systems</p><h2>Source, decisions, and <em>operational purpose.</em></h2></div></div>
