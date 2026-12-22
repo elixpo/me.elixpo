@@ -4,7 +4,7 @@
   "emails": [
     "nayebprodipta@gmail.com"
   ],
-  "contactImage": "/assets/prodipta/prodipta.jpg",
+  "contactImage": "/assets/prodipta/prodipta.webp",
   "socialLinks": [
     { "platform": "GitHub", "url": "https://github.com/Alone-Prodipta", "icon": "logo-github", "hoverColor": "#333" },
     { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/prodipta-nayeb/", "icon": "logo-linkedin", "hoverColor": "#0077b5" },

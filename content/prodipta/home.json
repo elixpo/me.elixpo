@@ -11,7 +11,7 @@
     "ctas": [
       { "label": "Connect", "href": "connect" }
     ],
-    "portrait": "/assets/prodipta/prodipta.jpg"
+    "portrait": "/assets/prodipta/prodipta.webp"
   },
   "intro": {
     "heroName": "PRODIPTA",
