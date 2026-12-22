@@ -1,0 +1,28 @@
+{
+  "intro": {
+    "heading": "PRODIPTA",
+    "subheading": "ABOUT ME!",
+    "description": "I am a B.Sc Computer Science student at Narasingha Dutt College, currently in the 5th semester. I focus on frontend development as well as backend development, building scalable web applications and implementing cool features",
+    "portraitImage": "/assets/prodipta/prodipta.jpg"
+  },
+  "fancySection": {
+    "banner": "PROFILE",
+    "subtitle": "Education & Interests",
+    "content": "I build projects including ScamShield and Notes Nexus, explore AI/ML, and continue learning through coursework, practical projects, and technical writing.",
+    "highlights": [
+      "Frontend Developer (React)",
+      "Backend Developer (Node.js, Express)",
+      "Web Application Development",
+      "UI/UX App development with Flutter and Dart"
+    ],
+    "contactNote": "Interested in collaboration, internships, or freelance work? Feel free to reach out.",
+    "shoutouts": ["Chai aur Code.com"],
+    "shoutoutText": "for shaping my technical journey and growth.being a student of chai code community"
+  },
+  "images": {
+    "gallery": [
+      "https://drive.google.com/file/d/18I9wyYmH93zSqDJMxRk8OJLSOYaCktdk/view?usp=drive_link",
+      "https://drive.google.com/file/d/1CEZd2EQp8AEmZOwPQp4VPSODhagDgkIl/view?usp=drive_link"
+    ]
+  }
+}
