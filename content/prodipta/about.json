@@ -21,8 +21,8 @@
   },
   "images": {
     "gallery": [
-      "https://drive.google.com/file/d/18I9wyYmH93zSqDJMxRk8OJLSOYaCktdk/view?usp=drive_link",
-      "https://drive.google.com/file/d/1CEZd2EQp8AEmZOwPQp4VPSODhagDgkIl/view?usp=drive_link"
+      "/assets/prodipta/gallery/art.webp",
+      "/assets/prodipta/gallery/bengal.webp"
     ]
   }
 }
