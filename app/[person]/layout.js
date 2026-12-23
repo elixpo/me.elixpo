@@ -1,4 +1,4 @@
-import { getPersonContent, getValidPersons } from "@/lib/content";
+import { getMemberImagePath, getPersonContent, getValidPersons } from "@/lib/content";
 import { buildMemberMetadata } from "@/lib/seo";
 import MemberHeader from "@/components/MemberHeader";
 import Footer from "@/components/Footer";
