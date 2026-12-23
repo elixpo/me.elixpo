@@ -8,7 +8,7 @@
   "fancySection": {
     "banner": "PROFILE",
     "subtitle": "Education & Interests",
-    "content": "I build projects including ScamShield and Notes Nexus, explore AI/ML, and continue learning through coursework, practical projects, and technical writing.",
+    "content": "I build projects and continue learning through coursework, practical projects, and technical writing.",
     "highlights": [
       "Frontend Developer (React)",
       "Backend Developer (Node.js, Express)",
@@ -20,6 +20,7 @@
     "shoutoutText": "for shaping my technical journey and growth.being a student of chai code community"
   },
   "images": {
+    "banner": "Photography",
     "gallery": [
       "/assets/prodipta/gallery/art.webp",
       "/assets/prodipta/gallery/bengal.webp"

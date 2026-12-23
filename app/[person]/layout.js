@@ -16,10 +16,11 @@ export async function generateMetadata({ params }) {
 export default async function PersonLayout({ children, params }) {
   const { person } = await params;
   const profile = getPersonContent(person, "profile");
+  const about = getPersonContent(person, "about");
 
   return (
     <div className="portfolio-site">
-      <MemberHeader person={person} profile={profile} />
+      <MemberHeader person={person} profile={profile} image={about.intro?.portraitImage} />
       <main className="portfolio-main">
         <MemberBirthday person={person} profile={profile} />
         {children}
