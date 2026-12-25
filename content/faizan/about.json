@@ -2,28 +2,19 @@
   "intro": {
     "heading": "FAIZAN",
     "subheading": "ABOUT!",
-    "description": "I am Faizan Naeem, a full-stack engineer and product builder. I build full-stack web products, from the interface through to the data behind it, working mainly with JavaScript, TypeScript, and React.",
+    "description": "I am Faizan Naeem, a full-stack engineer and open-source contributor. I take web products from interface to deployment, working mainly with TypeScript, React, Next.js, and Node.js.",
     "portraitImage": "/assets/faizan/about/portrait.webp"
   },
   "fancySection": {
     "banner": "BUILD. SHIP. LEARN.",
     "subtitle": "Full-Stack Engineering & Product",
-    "content": "My public work includes HackScout, an event hub for hackathons, conferences, workshops, meetups, and competitions; Havenlane, a home listing site for sale and rent; an invoice and payroll management system; a URL shortener; and a multi-vendor storefront. I work across JavaScript, TypeScript, and React on the front end and Node.js, Express, Prisma, Supabase, MongoDB, and Redis on the back end, and I ship the code on GitHub as FaiziNerd.",
-    "highlights": [
-      "Full-Stack Engineer",
-      "Product Builder",
-      "Indie Hacker",
-      "JavaScript, TypeScript & React"
-    ],
-    "contactNote": "I am open to freelance and remote work, collaborations, and conversations about full-stack products and open source.",
+    "content": "My work covers the full product: responsive interfaces, APIs, authentication, and data modelling. I spent two months as a product builder at Kanop Labs, a US-based startup. I am also a community manager at CS Connect Pakistan, where I guide students through entry test preparation and help run community sessions. Selected projects include HackScout, an event platform for Pakistan's tech community; Havenlane, a property listing platform; and an invoice and payroll system built with a teammate. I also contribute to open source, with 41 merged pull requests as of December 2026 across projects such as Elixpo's LixSketch, CreativeWorkshop for Agents, Konpal, VidXP, and Checkstyle.",
+    "highlights": ["Full-Stack Engineer", "Product Builder", "Indie Hacker", "JavaScript, TypeScript & React"],
+    "contactNote": "I am available for freelance and remote engineering work, and I welcome open-source collaboration.",
     "shoutouts": [],
     "shoutoutText": ""
   },
   "images": {
-    "gallery": [
-      "/assets/faizan/about/field.webp",
-      "/assets/faizan/about/sea.webp",
-      "/assets/faizan/about/harbor.webp"
-    ]
+    "gallery": []
   }
 }
