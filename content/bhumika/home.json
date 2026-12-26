@@ -13,7 +13,7 @@
       { "label": "View Work", "href": "projects" },
       { "label": "Connect", "href": "connect" }
     ],
-    "portrait": "/assets/bhumika/bhumika-hero.jpg"
+    "portrait": "/assets/bhumika/bhumika-hero.webp"
   },
   "intro": {
     "heroName": "BHUMIKA",

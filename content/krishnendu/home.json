@@ -13,7 +13,7 @@
       { "label": "View Projects", "href": "projects" },
       { "label": "Connect", "href": "connect" }
     ],
-    "portrait": "/assets/krishnendu/krishnendu-avatar.jpg"
+    "portrait": "/assets/krishnendu/krishnendu-avatar.webp"
   },
   "intro": {
     "heroName": "KRISHNENDU",

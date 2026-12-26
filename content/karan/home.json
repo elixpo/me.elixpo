@@ -13,7 +13,7 @@
       { "label": "View Work", "href": "projects" },
       { "label": "Connect", "href": "connect" }
     ],
-    "portrait": "/assets/karan/karan-sepia-hero.jpg"
+    "portrait": "/assets/karan/karan-sepia-hero.webp"
   },
   "intro": {
     "heroName": "KARAN",
