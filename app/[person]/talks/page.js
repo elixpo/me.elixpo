@@ -37,7 +37,7 @@ function TalkCard({ talk }) {
           (upcoming ? "bg-[#B63B12] text-[#ffe]" : "bg-[#1B1B19] text-[#E2D9C8]")
         }
       >
-        {upcoming ? "Upcoming" : "Past"}
+        {talk.status === "withdrawn" ? "Withdrawn" : upcoming ? "Upcoming" : "Past"}
       </span>
       {Title}
       <div className="talkMeta flex flex-col gap-1 mt-1">
