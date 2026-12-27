@@ -4,22 +4,21 @@
 -->
 
 <p align="center">
-  <img src="public/og-image.webp" alt="Elixpo Portfolios - personalized portfolio platform for Elixpo members" width="100%" />
+  <img src="public/og-image.webp" alt="Elixpo Portfolios - free portfolio pages for anyone in the Elixpo community" width="100%" />
 </p>
 
 <h1 align="center">Elixpo Portfolios</h1>
 
 <p align="center">
-  <strong>The personalized portfolio platform for Elixpo members.</strong><br/>
-  Free and open source, part of an ecosystem built by a global community of 45+ contributors.
+  <strong>A free portfolio page for anyone, at <code>me.elixpo.com/yourname</code>.</strong><br/>
+  Add yours with one pull request. No sign-up, no keys, no cost. Free and open source.
 </p>
 
 <p align="center">
   <a href="https://me.elixpo.com">me.elixpo.com</a> ·
   <a href="https://elixpo.com">Elixpo</a> ·
   <a href="https://github.com/orgs/elixpo/discussions">Discussions</a> ·
-  <a href="https://github.com/elixpo/elixpo_chapter">Monorepo</a> ·
-  <a href="https://github.com/sponsors/Circuit-Overtime">Sponsor</a>
+  <a href="https://github.com/elixpo/elixpo_chapter">Monorepo</a>
 </p>
 
 <p align="center">
@@ -31,21 +30,35 @@
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-E2D9C8?style=flat-square&labelColor=1B1B19)](LICENSE)
-[![GitHub repo size](https://img.shields.io/github/repo-size/elixpo/elixpome?style=flat-square&color=E2D9C8&labelColor=1B1B19)](https://github.com/elixpo/elixpome)
-[![GitHub last commit](https://img.shields.io/github/last-commit/elixpo/elixpome?style=flat-square&color=E2D9C8&labelColor=1B1B19)](https://github.com/elixpo/elixpome/commits/main)
-[![Stars](https://img.shields.io/github/stars/elixpo/elixpome?style=flat-square&color=ffc300&labelColor=1B1B19)](https://github.com/elixpo/elixpome/stargazers)
+[![GitHub repo size](https://img.shields.io/github/repo-size/elixpo/me.elixpo?style=flat-square&color=f6f5f0&labelColor=142018)](https://github.com/elixpo/me.elixpo)
+[![GitHub last commit](https://img.shields.io/github/last-commit/elixpo/me.elixpo?style=flat-square&color=f6f5f0&labelColor=142018)](https://github.com/elixpo/me.elixpo/commits/main)
+[![Stars](https://img.shields.io/github/stars/elixpo/me.elixpo?style=flat-square&color=18a466&labelColor=142018)](https://github.com/elixpo/me.elixpo/stargazers)
 
 </p>
 
 ---
 
+## Get your free portfolio
+
+Anyone can have a portfolio page here, not only Elixpo members. Hosting is free, and your page lives at
+`https://me.elixpo.com/yourname`.
+
+1. **Fork** this repository (or press <kbd>.</kbd> on your fork to edit in the browser; nothing to install).
+2. **Copy the example:** `content/souvik` to `content/yourname`, and `public/assets/souvik` to `public/assets/yourname`.
+3. **Fill in your details** in the JSON files and add your photos as **WebP** files in `public/assets/yourname/`.
+4. **Open a pull request.** A maintainer reviews it, and your page goes live when it is merged.
+
+The full walk-through for Windows, macOS, Linux or the browser is in **[SETUP.md](SETUP.md)**.
+Stuck? Ask in [#help on the Elixpo Discord](https://discord.gg/j22vEqEy4b) or in
+[Discussions](https://github.com/orgs/elixpo/discussions).
+
 ## About
 
-**Elixpo Portfolios** (package `elixpome`) is the unified portfolio platform for
-the [Elixpo Organisation](https://elixpo.com). Each member gets a fully
-personalized route at **[me.elixpo.com](https://me.elixpo.com)** with their own
-homepage, about page, projects showcase, publications, and contact section — all
-powered by simple JSON content files.
+**Elixpo Portfolios** is a free personal-publication surface run by the
+[Elixpo organization](https://elixpo.com) for its whole community. Each route connects a person's
+projects, research, talks, writing, experience, and verified profiles. It keeps
+individual work attributable while linking it back to Elixpo's wider public
+record.
 
 No CMS. No database. Just clean, static content that deploys to the edge.
 
@@ -61,15 +74,19 @@ No CMS. No database. Just clean, static content that deploys to the edge.
 | <img src="https://github.com/ez-vivek.png" width="30" style="border-radius:50%" /> | **Vivek** | [`me.elixpo.com/vivek`](https://me.elixpo.com/vivek) | Frontend Developer |
 | <img src="https://github.com/karanray06.png" width="30" style="border-radius:50%" /> | **Karan** | [`me.elixpo.com/karan`](https://me.elixpo.com/karan) | Full-Stack & AI Developer |
 | <img src="https://github.com/bhumikasudarshani-cmd.png" width="30" style="border-radius:50%" /> | **Bhumika** | [`me.elixpo.com/bhumika`](https://me.elixpo.com/bhumika) | Open-Source Contributor & Full-Stack Developer |
+| <img src="https://github.com/divyanshuj91.png" width="30" style="border-radius:50%" /> | **Divyanshu** | [`me.elixpo.com/divyanshu`](https://me.elixpo.com/divyanshu) | Open-Source Contributor & Full-Stack Developer |
+| <img src="https://github.com/nihal-gazi.png" width="30" style="border-radius:50%" /> | **Nihal** | [`me.elixpo.com/nihal`](https://me.elixpo.com/nihal) | AI Researcher & Core Maintainer |
+| <img src="https://github.com/dev-krish.png" width="30" style="border-radius:50%" /> | **Krishnendu** | [`me.elixpo.com/krishnendu`](https://me.elixpo.com/krishnendu) | Full Stack Developer, Opensource Contributer, Ai Engineer |
 
 ### Features
 
 - **Dynamic routing** — each member gets `/{name}` with all sub-pages auto-generated
 - **JSON-driven content** — update your portfolio by editing simple JSON files
 - **Static export** — builds to pure static files, deployed on Cloudflare Pages
-- **Drag-scroll sections** — spotlight, recommendations, and work experience scroll with mouse drag
-- **Responsive design** — adapts from mobile to ultrawide displays
-- **Paper-grain aesthetic** — vintage-inspired design with sepia tones and textured backgrounds
+- **Evidence-led structure** — projects, research, talks, and experience retain their own context
+- **Shared Elixpo design system** — paper, ink, leaf green, restrained geometric fields, and accessible type
+- **Responsive, motion-conscious design** — normal document scrolling, mobile navigation, and reduced-motion support
+- **Search-rich public surfaces** — canonical metadata, structured profiles, robots rules, and generated sitemap records
 
 ## The ecosystem
 
@@ -83,71 +100,20 @@ No CMS. No database. Just clean, static content that deploys to the edge.
 | 👤 **Elixpo Accounts** | One identity (SSO) across the ecosystem | [accounts.elixpo.com](https://accounts.elixpo.com) |
 | 🔗 **lixrl** | Our flagship URL shortener | [lixrl.com](https://lixrl.com) |
 | 🪪 **Portfolios** | Personal pages to showcase your work | [me.elixpo.com](https://me.elixpo.com) |
-| 🐼 **Oreo** | The mascot's home | [oreo.elixpo.com](https://oreo.elixpo.com) |
+| 🐼 **Falera** | The open conference badge and FaleraOS | [falera.elixpo.com](https://falera.elixpo.com) |
 
 Developers can drop our editors into their own projects with the
 **`@elixpo/lixsketch`** and **`@elixpo/lixeditor`** packages, on npm and as VS
 Code extensions.
 
-## Architecture
+## Place in Elixpo
 
-Everything runs on **Cloudflare**. Three shared platform services back the
-ecosystem, and products are either **SSO-backed SaaS**, **standalone**, or our
-**flagship**:
-
-- **`accounts.elixpo`** - single sign-on / identity
-- **`mails.elixpo`** - shared mailing infrastructure
-- **`payouts.elixpo`** - shared payments / payouts
-
-SaaS products (Blogs, Art, Chat, Sketch, Search) and the flagship **lixrl.com**
-all authenticate through Accounts (SSO) and share the Mail and Payouts infra.
-The public, login-free surfaces (**elixpo.com**, **oreo.elixpo**, **me.elixpo**)
-are standalone. **admin.elixpo** is the operations dashboard and
-**status.elixpo** is monitoring.
-
-```mermaid
-graph TB
-  classDef shared fill:#1d1d1d,stroke:#DEDBC8,color:#E1E0CC;
-  classDef saas fill:#141414,stroke:#9a9a9a,color:#E1E0CC;
-  classDef flag fill:#2a2410,stroke:#FFBE1E,color:#ffffff;
-  classDef solo fill:#141414,stroke:#00B4A5,color:#E1E0CC;
-  classDef ops fill:#141414,stroke:#FF5D68,color:#E1E0CC;
-
-  subgraph SHARED["Shared platform"]
-    ACC["accounts.elixpo<br/>SSO / Identity"]:::shared
-    MAIL["mails.elixpo<br/>Mail infra"]:::shared
-    PAY["payouts.elixpo<br/>Payments"]:::shared
-  end
-
-  subgraph PRODUCTS["SaaS products - require login"]
-    BLOGS["blogs.elixpo"]:::saas
-    ART["art.elixpo (under dev)"]:::saas
-    CHAT["chat.elixpo (under dev)"]:::saas
-    SKETCH["sketch.elixpo"]:::saas
-    SEARCH["search.elixpo"]:::saas
-  end
-
-  LIXRL["lixrl.com<br/>URL shortener · flagship"]:::flag
-
-  subgraph SOLO["Standalone - no login"]
-    HOME["elixpo.com"]:::solo
-    OREO["oreo.elixpo"]:::solo
-    ME["me.elixpo"]:::solo
-  end
-
-  subgraph OPS["Operations"]
-    ADMIN["admin.elixpo<br/>Dashboard"]:::ops
-    STATUS["status.elixpo<br/>Monitoring"]:::ops
-  end
-
-  BLOGS & ART & CHAT & SKETCH & SEARCH & LIXRL --> ACC
-  BLOGS & ART & CHAT & SKETCH & SEARCH & LIXRL --> MAIL
-  BLOGS & ART & CHAT & SKETCH & SEARCH & LIXRL --> PAY
-  ADMIN -.- ACC
-  STATUS -.- MAIL
-```
-
-A rendered, interactive version lives at **[elixpo.com/architecture](https://elixpo.com/architecture)**.
+Elixpo separates software projects, operated services, open research, package
+releases, and member portfolios into clear public surfaces. This repository owns
+the member-portfolio surface. Organization roles and contribution evidence
+remain canonical on [elixpo.com/people](https://elixpo.com/people), while each
+member controls the narrative and links on their portfolio route. The full
+system map lives at [elixpo.com/architecture](https://elixpo.com/architecture).
 
 ## Built by the community
 
@@ -171,7 +137,6 @@ Elixpo has taken part in and been supported by **GSSOC**, **Hacktoberfest**,
 - 💬 **Join the conversation** in [GitHub Discussions](https://github.com/orgs/elixpo/discussions).
 - 🚀 **Submit your project** to be featured across the ecosystem.
 - 🛠️ **Contribute** - browse good first issues in the [monorepo](https://github.com/elixpo/elixpo_chapter).
-- ❤️ **Support us** via [GitHub Sponsors](https://github.com/sponsors/Circuit-Overtime).
 
 ## Brand assets
 
@@ -185,10 +150,10 @@ this repo are documented in [`assets.md`](assets.md).
 
 Elixpo uses one **licensing standard** across every repository:
 
-- **Code** - [MIT](LICENSES/preferred/MIT) (with the [Oreo-trademarks exception](LICENSES/exceptions/Oreo-trademarks)).
+- **Code** - [MIT](LICENSES/preferred/MIT) (with the [Lumi-trademarks exception](LICENSES/exceptions/Lumi-trademarks)).
 - **Brand & visual assets** - [CC-BY-4.0](LICENSES/preferred/CC-BY-4.0) (with the same exception).
 
-The Oreo mascot, the chest E-badge, and the "Elixpo" and "Oreo" names, domains,
+The Lumi mascot, the chest E-badge, and the "Elixpo" and "Lumi" names, domains,
 and palette are reserved - this protects the brand and its royalties while
 keeping the code and assets free. See [`LICENSE`](LICENSE) and the per-product
 notice board, [`NOTICE`](LICENSES/NOTICE).
@@ -203,22 +168,25 @@ source is MIT.
 
 ---
 
-## Running this site locally
+### Add your portfolio
 
-```bash
-npm install
-npm run dev
-```
+Everyone with a portfolio is listed in [MEMBERS.md](MEMBERS.md), which updates itself when a portfolio is merged.
 
-Then open [http://localhost:3000](http://localhost:3000).
+Anyone can add a page with one pull request: me.elixpo.com is built in the
+open, and adding your portfolio is a contribution in itself. Follow
+[CONTRIBUTING.md](CONTRIBUTING.md#add-your-portfolio) or the guide at
+[me.elixpo.com/build](https://me.elixpo.com/build); [SETUP.md](SETUP.md) covers
+Windows, macOS, Linux and a browser-only route. Only `profile.json` is
+required; `home`, `about`, `connect`, `projects`, `publications`, `blogs`,
+`talks` and `work` are optional.
 
-### Adding a new member
-
-1. Create a new directory under `content/` with the member's name.
-2. Add the required JSON files: `profile.json`, `home.json`, `about.json`, `projects.json`, `publications.json`, `spotlight.json`, `recommendations.json`, `work.json`, `connect.json`.
-3. Add assets under `public/assets/{name}/`.
-4. The member's portfolio will be available at `/{name}`.
-5. Submit a PR with the new content and assets, and we'll review it for deployment.
+**Birthdays (optional).** In `profile.json`, `birthday` is `"MM-DD"` (no year)
+or `null`. On that day, in India time, the member's pages show a birthday
+banner. Also add the date to `birthdays` in agent.elixpo's
+`config/festivals.yaml`. Preview with `?birthday=preview` or `?birthday=<name>`.
+The "Send a wish" counter (`functions/api/wishes/[slug].js`) needs an Elixpo
+account with `member = 1` and `portfolio_slug` set; locally, point
+`NEXT_PUBLIC_WISHES_API` at a `wrangler pages dev` server.
 
 <p align="center">
   <sub>Made in the open, together. © 2023-2026 Elixpo.</sub>

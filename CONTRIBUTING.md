@@ -5,6 +5,38 @@ community of 45+ contributors, and we welcome developers, designers, writers,
 and first-time contributors alike. This guide is the **standard** used across
 every Elixpo repository.
 
+## Add your portfolio
+
+Anyone can have a page on me.elixpo.com. Elixpo is built in the open, and
+adding your portfolio is itself a contribution. It takes one pull request. The illustrated guide is at
+[me.elixpo.com/build](https://me.elixpo.com/build), and [SETUP.md](SETUP.md) walks
+through it on Windows, macOS, Linux or in the browser.
+
+1. Fork this repository, then `npm install` and `npm run dev`
+   (http://localhost:3000). No keys or secrets are needed.
+2. Copy an example folder: `cp -r content/souvik content/yourname`.
+   Your slug is lowercase letters only and becomes `me.elixpo.com/yourname`.
+3. Replace every value with your own. `profile.json` is the only required
+   file; delete the files you don't need.
+4. To use your own artwork, add WebP files under `public/assets/yourname/`.
+   Each of these images is optional. The site uses shared artwork when your
+   image is missing.
+5. Add your slug to the end of `content/portfolio-order.json`.
+6. Open a pull request titled `feat: add yourname's portfolio` and post the
+   link in #review-requests on [Discord](https://discord.gg/j22vEqEy4b).
+
+| Where the image appears | Optional file |
+| --- | --- |
+| Portfolio home, header, and directory | `about/landing-card.webp` (a square portrait) |
+| About | `about/sq-11.webp` |
+| Projects | `projects/stamp-2.webp` |
+| Publications | `publication/sq-2.webp` |
+| Writing | `websiteSection/human-think1.webp` |
+| Talks | `punchlineSection/hz-pic1.webp` |
+| Connect | `websiteSection/sq-seal1.webp` |
+
+Only your own details, real links, and images you have the right to publish.
+
 ## Ways to contribute
 
 - **Code** - fix a bug, build a feature, improve performance or accessibility.
@@ -43,9 +75,9 @@ standard (**MIT** for code, **CC-BY-4.0** for assets) and that you have the
 right to submit it. The
 [Developer Certificate of Origin](https://developercertificate.org) applies to
 every commit. We do not require a CLA. See [LICENSE](LICENSE) and
-[NOTICE](LICENSES/NOTICE) for details, including the reserved Elixpo/Oreo brand.
+[NOTICE](LICENSES/NOTICE) for details, including the reserved Elixpo/Lumi brand.
 
 ## Questions?
 
 Open a thread in [Discussions](https://github.com/orgs/elixpo/discussions) or
-email **hello@elixpo.com**. We're glad you're here.
+email **hello@elixpo.com**. Quick questions: [Discord](https://discord.gg/j22vEqEy4b). We're glad you're here.
