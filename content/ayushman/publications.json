@@ -7,6 +7,17 @@
   ],
   "papers": [
     {
+      "title": "Static Types, Fast Bytecode: Compile-Time Specialisation in a Reference-Counted Virtual Machine",
+      "authors": "Ayushman Bhattacharya and Anwesha Chakraborty",
+      "status": "arXiv preprint · arXiv:2612.35530",
+      "year": "2026",
+      "isNew": true,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.35530" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.35530" }
+      ]
+    },
+    {
       "title": "QFabric: Guarded Cross-Domain Task Recovery and Its Limits on a Linux-RTOS Board",
       "authors": "Ayushman Bhattacharya and Anwesha Chakraborty",
       "status": "arXiv preprint · arXiv:2611.01598",

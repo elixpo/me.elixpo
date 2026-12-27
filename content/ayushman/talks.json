@@ -3,6 +3,28 @@
   "description": "Selected talks and workshops on open-source maintainership, contributor systems, platform engineering, web development, and developer communities.",
   "sessions": [
     {
+      "title": "Anatomy of a GitHub Actions Run: Events, Jobs, Runners, and Trust",
+      "venue": "DevConf.IN 2027",
+      "date": "26-27 February 2027",
+      "location": "Pune, India",
+      "status": "upcoming"
+    },
+    {
+      "title": "How my Rust CLI Got into Debian",
+      "venue": "Hacker Public Radio (hpr4805)",
+      "date": "1 January 2027",
+      "location": "Podcast",
+      "status": "upcoming",
+      "link": "https://hackerpublicradio.org/eps/hpr4805/index.html"
+    },
+    {
+      "title": "From 0.5 to 24 FPS on the ESP32-S3, and What MicroPython Had to Do with It",
+      "venue": "FOSDEM 2027, Embedded & Resource-Constrained OS devroom",
+      "date": "31 January 2027 (accepted, withdrawn)",
+      "location": "Brussels, Belgium",
+      "status": "withdrawn"
+    },
+    {
       "title": "Why Hacktoberfest Stopped Counting Pull Requests in the Age of AI Agents: A Maintainer's View",
       "venue": "React Kolkata Meetup: Oct '26 Edition",
       "date": "24 October 2026",
