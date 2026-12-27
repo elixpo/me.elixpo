@@ -2,7 +2,7 @@
   {
     "jobTitle": "Debian packager, Debian Rust team contributor",
     "timeline": "October 2026 - Present",
-    "description": "Packaged Crumb from ITP to Debian testing, co-maintain rust-reedline, and fix release-critical bugs in Rust packages with the Debian Rust team through Salsa merge requests and upstream patches."
+    "description": "Maintain Crumb in Debian: accepted through NEW in October 2026, now 1.7.2+ds-1 in unstable and 1.5.2-1 in testing, with no open bugs. With the Debian Rust team, 39 debcargo-conf merge requests merged on Salsa since October (new crates, patch refreshes and release-critical fixes), and co-maintain rust-reedline. Sponsored mainly by Simon Quigley; working toward Crumb 2.9 in Debian 14 (forky)."
   },
   {
     "jobTitle": "Product Engineer at Myceli AI",
