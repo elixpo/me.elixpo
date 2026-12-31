@@ -25,6 +25,14 @@ const EXPECTED_TEMPLATE_FILES = [
   "connect.json",
 ];
 
+function getNonUnderscoreContentDirs(rootDir) {
+  return fs
+    .readdirSync(path.join(rootDir, "content"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
+    .map((entry) => entry.name)
+    .sort();
+}
+
 function collectImageStrings(value, refs = []) {
   if (typeof value === "string") {
     if (value.startsWith("/assets/") || /\.(?:webp|png|jpe?g|gif|svg|avif)$/i.test(value)) {
@@ -45,11 +53,17 @@ function collectImageStrings(value, refs = []) {
 test("getValidPersons and getPortfolioPersons exclude _template while preserving existing portfolios", () => {
   const valid = getValidPersons();
   const ordered = getPortfolioPersons();
+  const expectedDirs = getNonUnderscoreContentDirs(REPO_ROOT);
+  const portfolioOrder = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "content", "portfolio-order.json"), "utf8"),
+  );
+  const expectedOrdered = portfolioOrder.filter((slug) => expectedDirs.includes(slug));
 
   assert.ok(!valid.includes("_template"), "getValidPersons must exclude _template");
   assert.ok(!ordered.includes("_template"), "getPortfolioPersons must exclude _template");
-  assert.equal(valid.length, 11);
-  assert.equal(ordered.length, 11);
+  assert.ok(expectedDirs.length > 0, "Expected at least one portfolio directory");
+  assert.deepEqual([...valid].sort(), expectedDirs);
+  assert.deepEqual(ordered, expectedOrdered);
   for (const slug of valid) {
     assert.ok(!slug.startsWith("_"), `Unexpected underscore directory in getValidPersons: ${slug}`);
   }
@@ -96,12 +110,14 @@ test("excluding underscore directories and copying _template works end-to-end in
     fs.cpSync(path.join(REPO_ROOT, "content"), path.join(tempRoot, "content"), { recursive: true });
     fs.cpSync(path.join(REPO_ROOT, "public"), path.join(tempRoot, "public"), { recursive: true });
 
-    // Even if another _-prefixed folder exists or _template is listed in portfolio-order.json, it is skipped.
+    // Create another underscore-prefixed directory to confirm prefix exclusion is general.
     fs.mkdirSync(path.join(tempRoot, "content", "_draft"), { recursive: true });
-    const orderPath = path.join(tempRoot, "content", "portfolio-order.json");
-    const order = JSON.parse(fs.readFileSync(orderPath, "utf8"));
+    fs.writeFileSync(
+      path.join(tempRoot, "content", "_draft", "profile.json"),
+      JSON.stringify({ name: "Draft", siteName: "Draft", siteDescription: "Unpublished" }),
+    );
 
-    // Simulate copying content/_template -> content/yourname and editing profile.json.
+    // Stage A: copy content/_template -> content/yourname and edit profile.json only.
     fs.cpSync(path.join(tempRoot, "content", "_template"), path.join(tempRoot, "content", "yourname"), {
       recursive: true,
     });
@@ -112,10 +128,8 @@ test("excluding underscore directories and copying _template works end-to-end in
     profile.siteDescription = "Analytical Engine Programmer";
     fs.writeFileSync(profilePath, `${JSON.stringify(profile, null, 2)}\n`);
 
-    fs.writeFileSync(orderPath, `${JSON.stringify([...order, "_template", "_draft", "yourname"], null, 2)}\n`);
-
     const contentModuleUrl = pathToFileURL(path.join(REPO_ROOT, "lib", "content.js")).href;
-    const probe = `
+    const stageAProbe = `
       import assert from "node:assert/strict";
       import * as content from ${JSON.stringify(contentModuleUrl)};
 
@@ -123,10 +137,8 @@ test("excluding underscore directories and copying _template works end-to-end in
       const ordered = content.getPortfolioPersons();
       assert.ok(!valid.includes("_template"));
       assert.ok(!valid.includes("_draft"));
-      assert.ok(!ordered.includes("_template"));
-      assert.ok(!ordered.includes("_draft"));
-      assert.ok(valid.includes("yourname"));
-      assert.ok(ordered.includes("yourname"));
+      assert.ok(valid.includes("yourname"), "getValidPersons should discover copied portfolio immediately");
+      assert.ok(!ordered.includes("yourname"), "getPortfolioPersons should wait until portfolio-order.json lists yourname");
 
       const loadedProfile = content.getPersonContent("yourname", "profile");
       const loadedHome = content.getPersonContent("yourname", "home");
@@ -142,7 +154,36 @@ test("excluding underscore directories and copying _template works end-to-end in
       assert.ok(content.publicAssetExists(loadedConnect.contactImage));
     `;
 
-    const run = spawnSync(process.execPath, ["--input-type=module", "-e", probe], {
+    let run = spawnSync(process.execPath, ["--input-type=module", "-e", stageAProbe], {
+      cwd: tempRoot,
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 0, run.stderr || run.stdout);
+
+    // Stage B: add yourname (and attempt _template/_draft) to portfolio-order.json.
+    const orderPath = path.join(tempRoot, "content", "portfolio-order.json");
+    const order = JSON.parse(fs.readFileSync(orderPath, "utf8"));
+    fs.writeFileSync(orderPath, `${JSON.stringify([...order, "_template", "_draft", "yourname"], null, 2)}\n`);
+
+    const stageBProbe = `
+      import assert from "node:assert/strict";
+      import * as content from ${JSON.stringify(contentModuleUrl)};
+
+      const ordered = content.getPortfolioPersons();
+      assert.ok(!ordered.includes("_template"));
+      assert.ok(!ordered.includes("_draft"));
+      assert.ok(ordered.includes("yourname"), "yourname should appear in directory & sitemap order");
+
+      // Mirror app/page.js landing card fallback resolution.
+      const about = content.getPersonContent("yourname", "about");
+      const catalogImage = "/assets/yourname/about/landing-card.webp";
+      const resolvedCard = content.publicAssetExists(catalogImage)
+        ? catalogImage
+        : about.intro?.portraitImage || catalogImage;
+      assert.ok(content.publicAssetExists(resolvedCard), "Landing card fallback must resolve to an existing asset");
+    `;
+
+    run = spawnSync(process.execPath, ["--input-type=module", "-e", stageBProbe], {
       cwd: tempRoot,
       encoding: "utf8",
     });
