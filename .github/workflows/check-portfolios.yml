@@ -5,8 +5,13 @@ on:
     paths:
       - "content/**"
       - "public/assets/**"
+      - "lib/content.js"
+      - "app/[person]/layout.js"
+      - "app/page.js"
+      - "app/sitemap.js"
       - "scripts/check-portfolios.mjs"
-      - "tests/check-portfolios.test.mjs"
+      - "tests/**"
+      - "package.json"
       - ".github/workflows/check-portfolios.yml"
   workflow_dispatch:
 
@@ -33,16 +38,17 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Run test suite
+        run: npm test
+
       - name: Check portfolios
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD -- scripts/check-portfolios.mjs tests/check-portfolios.test.mjs .github/workflows/check-portfolios.yml | grep -q .; then
-              node --test tests/check-portfolios.test.mjs
+            if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD -- scripts/check-portfolios.mjs tests/ package.json lib/content.js .github/workflows/check-portfolios.yml | grep -q .; then
               node scripts/check-portfolios.mjs
             else
               node scripts/check-portfolios.mjs --no-working-tree --base "${{ github.event.pull_request.base.sha }}"
             fi
           else
-            node --test tests/check-portfolios.test.mjs
             node scripts/check-portfolios.mjs
           fi

@@ -36,13 +36,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check:portfolios": "node scripts/check-portfolios.mjs",
     "start": "next start",
     "deploy": "./deploy.sh build deploy",
     "optimize:media": "node scripts/optimize-deploy-media.mjs out",
     "gen:asset": "node scripts/generate-asset.mjs",
     "gen:members": "node scripts/generate-asset.mjs members",
     "members:list": "node scripts/generate-members.mjs",
-    "check:portfolios": "node scripts/check-portfolios.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

@@ -66,10 +66,20 @@ function seedValidPortfolio(rootDir, slug = "alice", { order = [slug] } = {}) {
   writeDummyFile(path.join(rootDir, "public", "assets", slug, "projects", "stamp.webp"));
 }
 
-test("all 11 existing portfolios in repository pass full validation", () => {
+function getExpectedPortfolioSlugs(rootDir) {
+  return fs
+    .readdirSync(path.join(rootDir, "content"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+test("all existing non-underscore portfolios in repository pass full validation", () => {
+  const expectedSlugs = getExpectedPortfolioSlugs(REPO_ROOT);
   const result = checkPortfolios({ rootDir: REPO_ROOT });
   assert.deepEqual(result.errors, []);
-  assert.equal(result.checkedSlugs.length, 11);
+  assert.ok(expectedSlugs.length > 0, "Expected at least one portfolio directory");
+  assert.deepEqual(result.checkedSlugs, expectedSlugs);
 });
 
 test("valid portfolio passes without false positives on prose, headings, routes, or external URLs", () => {
@@ -404,15 +414,20 @@ test("git diff mode handles valid PRs, invalid PRs, renames, nested content, sha
     assert.equal(run.status, 1);
     assert.match(run.stderr, /content\/dave: portfolio folder does not exist/);
 
-    // 10. PR adding content/_template/ is ignored in both diff and full check modes
+    // 10. PR adding underscore-prefixed directories (e.g. content/_template, content/_draft) is ignored in diff and full check modes
     git("checkout", "-b", "pr-template-only", baseSha);
     writeJson(path.join(root, "content", "_template", "profile.json"), {
       name: "Your Name",
       siteName: "Yourname",
       siteDescription: "One-line bio",
     });
+    writeJson(path.join(root, "content", "_draft", "profile.json"), {
+      name: "Draft",
+      siteName: "Draft",
+      siteDescription: "Work in progress",
+    });
     git("add", ".");
-    git("commit", "-m", "feat: add starter template");
+    git("commit", "-m", "feat: add starter template and draft folder");
     run = spawnSync(
       process.execPath,
       [SCRIPT_PATH, "--no-working-tree", "--base", baseSha],
