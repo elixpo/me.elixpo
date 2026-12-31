@@ -6,6 +6,7 @@ on:
       - "content/**"
       - "public/assets/**"
       - "scripts/check-portfolios.mjs"
+      - "tests/check-portfolios.test.mjs"
       - ".github/workflows/check-portfolios.yml"
   workflow_dispatch:
 
@@ -35,11 +36,13 @@ jobs:
       - name: Check portfolios
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD -- scripts/check-portfolios.mjs .github/workflows/check-portfolios.yml | grep -q .; then
+            if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD -- scripts/check-portfolios.mjs tests/check-portfolios.test.mjs .github/workflows/check-portfolios.yml | grep -q .; then
+              node --test tests/check-portfolios.test.mjs
               node scripts/check-portfolios.mjs
             else
               node scripts/check-portfolios.mjs --no-working-tree --base "${{ github.event.pull_request.base.sha }}"
             fi
           else
+            node --test tests/check-portfolios.test.mjs
             node scripts/check-portfolios.mjs
           fi

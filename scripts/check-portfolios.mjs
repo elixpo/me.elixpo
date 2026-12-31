@@ -3,7 +3,7 @@
 // Usage:
 //   node scripts/check-portfolios.mjs
 //   node scripts/check-portfolios.mjs --all
-//   node scripts/check-portfolios.mjs --base <git-ref>
+//   node scripts/check-portfolios.mjs --base <git-ref> [--no-working-tree]
 //   node scripts/check-portfolios.mjs <slug...>
 
 import { execFileSync } from "node:child_process";
@@ -17,18 +17,8 @@ const IMAGE_EXTENSIONS_RE = /\.(?:webp|png|jpe?g|gif|svg|avif|bmp|ico)$/i;
 const LOCAL_PATH_PREFIX_RE = /^(?:\/assets\/|assets\/|public\/|\/images\/|\.\/|\.\.\/)/i;
 
 // Fields that always store local portfolio images under public/ (never external URLs).
-const LOCAL_ONLY_IMAGE_KEYS = new Set([
-  "portrait",
-  "portraitimage",
-  "heroimage",
-  "contactimage",
-  "image",
-  "avatar",
-  "coverimage",
-  "thumbnail",
-]);
-const LOCAL_ONLY_IMAGE_ARRAY_KEYS = new Set(["images", "gallery"]);
-const LOCAL_ONLY_IMAGE_KEY_SUFFIX_RE = /(?:image|portrait|photo|avatar|thumbnail|cover)$/i;
+const LOCAL_IMAGE_KEY_RE = /(?:image|portrait|photo|avatar|thumbnail|cover)$/i;
+const LOCAL_IMAGE_ARRAY_KEYS = new Set(["images", "gallery"]);
 
 // Non-image navigation/link fields (only checked if they look like /assets/ paths or image files).
 const LINK_KEYS = new Set(["href", "url", "link", "home", "allprojectsurl"]);
@@ -48,15 +38,17 @@ function isHttpUrl(value) {
   return /^https?:\/\//i.test(value);
 }
 
+function unquoteGitPath(value) {
+  return value.trim().replace(/^"(.*)"$/, "$1");
+}
+
 function formatKeyPath(parts) {
   let out = "";
   for (const part of parts) {
     if (typeof part === "number") {
       out += `[${part}]`;
-    } else if (out) {
-      out += `.${part}`;
     } else {
-      out = part;
+      out += out ? `.${part}` : part;
     }
   }
   return out || "(root)";
@@ -70,7 +62,7 @@ function collectJsonFiles(dir, prefix = "") {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...collectJsonFiles(fullPath, relPath));
-    } else if (entry.isFile() && entry.name.endsWith(".json")) {
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith(".json")) {
       results.push({ relPath, fullPath });
     }
   }
@@ -78,37 +70,57 @@ function collectJsonFiles(dir, prefix = "") {
 }
 
 /**
- * Resolve a relative segment list under baseDir with case-sensitive segment matching
- * so Windows local checks catch casing mismatches before Linux CI runs.
+ * Resolve path segments under baseDir with case-sensitive matching so local checks
+ * on case-insensitive filesystems (Windows/macOS) catch casing mismatches before Linux CI.
  */
-function checkCaseSensitivePublicFile(publicDir, assetPath) {
-  const trimmed = assetPath.replace(/^\/+/, "");
-  if (!trimmed) return { exists: false, isFile: false, reason: "path is empty" };
-
-  const segments = trimmed.split("/");
-  if (segments.some((seg) => !seg || seg === "." || seg === "..")) {
-    return { exists: false, isFile: false, reason: "path contains invalid segments" };
+function findCaseSensitiveEntry(baseDir, segments) {
+  if (segments.length === 0 || segments.some((seg) => !seg || seg === "." || seg === "..")) {
+    return { status: "invalid" };
   }
 
-  let current = publicDir;
+  let current = baseDir;
+  const actualSegments = [];
+  let hadCaseMismatch = false;
+
   for (let i = 0; i < segments.length; i += 1) {
     const segment = segments[i];
     if (!fs.existsSync(current)) {
-      return { exists: false, isFile: false };
+      return { status: "missing" };
     }
+
     const entries = fs.readdirSync(current, { withFileTypes: true });
-    const match = entries.find((entry) => entry.name === segment);
+    let match = entries.find((entry) => entry.name === segment);
     if (!match) {
-      return { exists: false, isFile: false };
+      match = entries.find((entry) => entry.name.toLowerCase() === segment.toLowerCase());
+      if (!match) {
+        return { status: "missing" };
+      }
+      hadCaseMismatch = true;
     }
-    current = path.join(current, segment);
+
+    actualSegments.push(match.name);
+    current = path.join(current, match.name);
     if (i < segments.length - 1 && !match.isDirectory()) {
-      return { exists: false, isFile: false };
+      return { status: "missing" };
     }
   }
 
   const stat = fs.statSync(current);
-  return { exists: true, isFile: stat.isFile() };
+  if (hadCaseMismatch) {
+    return {
+      status: "case-mismatch",
+      actualPath: actualSegments.join("/"),
+      isFile: stat.isFile(),
+      isDirectory: stat.isDirectory(),
+    };
+  }
+
+  return {
+    status: "exact",
+    actualPath: actualSegments.join("/"),
+    isFile: stat.isFile(),
+    isDirectory: stat.isDirectory(),
+  };
 }
 
 function classifyStringValue(value, pathParts) {
@@ -121,10 +133,8 @@ function classifyStringValue(value, pathParts) {
   }
 
   const isLocalOnlyField =
-    (!inArray &&
-      (LOCAL_ONLY_IMAGE_KEYS.has(lastPropLower) ||
-        (LOCAL_ONLY_IMAGE_KEY_SUFFIX_RE.test(lastProp) && lastPropLower !== "banner"))) ||
-    (inArray && LOCAL_ONLY_IMAGE_ARRAY_KEYS.has(lastPropLower));
+    (!inArray && LOCAL_IMAGE_KEY_RE.test(lastProp) && lastPropLower !== "banner") ||
+    (inArray && LOCAL_IMAGE_ARRAY_KEYS.has(lastPropLower));
 
   if (isLocalOnlyField) {
     return { kind: "required-local-image" };
@@ -146,11 +156,9 @@ function classifyStringValue(value, pathParts) {
   if (LOCAL_PATH_PREFIX_RE.test(clean)) {
     return { kind: "local-image-candidate" };
   }
-
   if (clean.startsWith("/") && /\.[a-z0-9]{2,5}$/i.test(clean)) {
     return { kind: "local-image-candidate" };
   }
-
   if (!/\s/.test(clean) && IMAGE_EXTENSIONS_RE.test(clean)) {
     return { kind: "local-image-candidate" };
   }
@@ -162,11 +170,7 @@ function collectImageReferences(data, pathParts = [], refs = []) {
   if (typeof data === "string") {
     const classification = classifyStringValue(data, pathParts);
     if (classification) {
-      refs.push({
-        keyPath: formatKeyPath(pathParts),
-        value: data,
-        kind: classification.kind,
-      });
+      refs.push({ keyPath: formatKeyPath(pathParts), value: data });
     }
     return refs;
   }
@@ -192,13 +196,22 @@ function validateImageReference({ slug, relJsonPath, keyPath, value, publicDir, 
   const trimmed = value.trim();
 
   if (!trimmed) {
-    errors.push(`${prefix}: image path is empty. Set a WebP path under public/, e.g. "/assets/${slug}/about/portrait.webp".`);
+    errors.push(
+      `${prefix}: image path is empty. Set a WebP path under public/, e.g. "/assets/${slug}/about/portrait.webp".`,
+    );
     return;
   }
 
   if (isHttpUrl(trimmed) || trimmed.startsWith("//")) {
     errors.push(
       `${prefix}: image "${trimmed}" must be a local .webp file under public/ (starting with "/assets/${slug}/..."), not an external URL.`,
+    );
+    return;
+  }
+
+  if (trimmed.includes("\\")) {
+    errors.push(
+      `${prefix}: image path "${trimmed}" must use forward slashes ("/"), e.g. "/${toPosix(trimmed).replace(/^\/+/, "")}".`,
     );
     return;
   }
@@ -213,6 +226,10 @@ function validateImageReference({ slug, relJsonPath, keyPath, value, publicDir, 
     return;
   }
 
+  if (!cleanPath.endsWith(".webp")) {
+    errors.push(`${prefix}: image "${trimmed}" must be a .webp file (lowercase .webp extension).`);
+  }
+
   if (cleanPath.toLowerCase().startsWith("/public/")) {
     errors.push(
       `${prefix}: image path "${trimmed}" should not include "/public/" — use "/${cleanPath.slice("/public/".length)}" instead.`,
@@ -220,17 +237,21 @@ function validateImageReference({ slug, relJsonPath, keyPath, value, publicDir, 
     return;
   }
 
-  if (!cleanPath.endsWith(".webp")) {
-    errors.push(`${prefix}: image "${trimmed}" must be a .webp file.`);
-  }
+  const segments = cleanPath.replace(/^\/+/, "").split("/");
+  const lookup = findCaseSensitiveEntry(publicDir, segments);
 
-  const check = checkCaseSensitivePublicFile(publicDir, cleanPath);
-  if (check.reason) {
-    errors.push(`${prefix}: invalid image path "${trimmed}" (${check.reason}).`);
+  if (lookup.status === "invalid") {
+    errors.push(`${prefix}: invalid image path "${trimmed}" (contains empty or relative segments).`);
     return;
   }
-  if (!check.exists || !check.isFile) {
-    errors.push(`${prefix}: image "${trimmed}" does not exist at public/${cleanPath.replace(/^\/+/, "")}.`);
+  if (lookup.status === "case-mismatch") {
+    errors.push(
+      `${prefix}: image "${trimmed}" does not match exact casing on disk (found "public/${lookup.actualPath}").`,
+    );
+    return;
+  }
+  if (lookup.status === "missing" || !lookup.isFile) {
+    errors.push(`${prefix}: image "${trimmed}" does not exist at public/${segments.join("/")}.`);
   }
 }
 
@@ -246,7 +267,7 @@ function getChangedEntriesSinceBase(rootDir, baseRef, includeWorkingTree) {
   const changed = new Map();
 
   const record = (filePath, status) => {
-    const normalized = toPosix(filePath.trim().replace(/^"(.*)"$/, "$1"));
+    const normalized = toPosix(unquoteGitPath(filePath));
     if (!normalized) return;
     const prev = changed.get(normalized);
     if (!prev || status !== "D") {
@@ -275,14 +296,13 @@ function getChangedEntriesSinceBase(rootDir, baseRef, includeWorkingTree) {
       const code = line.slice(0, 2);
       const rawEntry = line.slice(3);
       if (rawEntry.includes(" -> ")) {
-        const [oldPath, newPath] = rawEntry.split(" -> ").map((p) => p.replace(/^"(.*)"$/, "$1"));
+        const [oldPath, newPath] = rawEntry.split(" -> ").map(unquoteGitPath);
         record(oldPath, "D");
         record(newPath, "M");
         continue;
       }
-      const rawPath = rawEntry.replace(/^"(.*)"$/, "$1");
       const status = code.includes("D") ? "D" : "M";
-      record(rawPath, status);
+      record(rawEntry, status);
     }
   }
 
@@ -308,8 +328,8 @@ function resolveTargetSlugs({ rootDir, contentDir, slugs, baseRef, includeWorkin
       const contentMatch = filePath.match(/^content\/([^/]+)\//);
       if (contentMatch) {
         const slug = contentMatch[1];
-        const slugDir = path.join(contentDir, slug);
-        if (fs.existsSync(slugDir) && fs.statSync(slugDir).isDirectory()) {
+        const slugLookup = findCaseSensitiveEntry(contentDir, [slug]);
+        if (slugLookup.status === "exact" && slugLookup.isDirectory) {
           targetSlugs.add(slug);
         }
         continue;
@@ -319,21 +339,17 @@ function resolveTargetSlugs({ rootDir, contentDir, slugs, baseRef, includeWorkin
       if (assetMatch) {
         const slug = assetMatch[1];
         if (slug === "shared") continue;
-        const slugContentDir = path.join(contentDir, slug);
-        const slugAssetDir = path.join(rootDir, "public", "assets", slug);
-        const contentExists = fs.existsSync(slugContentDir) && fs.statSync(slugContentDir).isDirectory();
-        const activeAssetEdit = status !== "D" && fs.existsSync(slugAssetDir);
+        const slugLookup = findCaseSensitiveEntry(contentDir, [slug]);
+        const contentExists = slugLookup.status === "exact" && slugLookup.isDirectory;
+        const assetLookup = findCaseSensitiveEntry(path.join(rootDir, "public", "assets"), [slug]);
+        const activeAssetEdit = status !== "D" && assetLookup.status !== "missing";
         if (contentExists || activeAssetEdit) {
           targetSlugs.add(slug);
         }
       }
     }
 
-    return {
-      targetSlugs: [...targetSlugs].sort(),
-      portfolioOrderChanged,
-      mode: "diff",
-    };
+    return { targetSlugs: [...targetSlugs].sort(), portfolioOrderChanged, mode: "diff" };
   }
 
   if (!fs.existsSync(contentDir)) {
@@ -347,6 +363,121 @@ function resolveTargetSlugs({ rootDir, contentDir, slugs, baseRef, includeWorkin
     .sort();
 
   return { targetSlugs: allDirs, portfolioOrderChanged: true, mode: "all" };
+}
+
+function loadPortfolioOrder(contentDir, errors) {
+  const orderLookup = findCaseSensitiveEntry(contentDir, ["portfolio-order.json"]);
+  if (orderLookup.status !== "exact" || !orderLookup.isFile) {
+    const detail =
+      orderLookup.status === "case-mismatch"
+        ? `found "content/${orderLookup.actualPath}" — filename must be "portfolio-order.json"`
+        : "file is missing";
+    errors.push(`content/portfolio-order.json: ${detail}.`);
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(fs.readFileSync(path.join(contentDir, "portfolio-order.json"), "utf8"));
+    if (!Array.isArray(parsed) || parsed.some((item) => typeof item !== "string" || !item.trim())) {
+      errors.push("content/portfolio-order.json: must be a JSON array of non-empty slug strings.");
+      return null;
+    }
+    return parsed;
+  } catch (error) {
+    errors.push(`content/portfolio-order.json: invalid JSON — ${error.message}`);
+    return null;
+  }
+}
+
+function validateSinglePortfolio({ slug, contentDir, publicDir, portfolioOrder, errors }) {
+  // 1. Slug must be lowercase letters only.
+  if (!SLUG_PATTERN.test(slug)) {
+    errors.push(`content/${slug}: invalid slug "${slug}" — folder name must be lowercase letters only (a-z).`);
+  }
+
+  // 2. Slug must be listed in content/portfolio-order.json.
+  if (portfolioOrder && !portfolioOrder.includes(slug)) {
+    errors.push(
+      `content/portfolio-order.json: slug "${slug}" is not listed. Add "${slug}" to content/portfolio-order.json.`,
+    );
+  }
+
+  // 3. Portfolio landing card image must exist with exact casing.
+  const landingCardLookup = findCaseSensitiveEntry(publicDir, ["assets", slug, "about", "landing-card.webp"]);
+  if (landingCardLookup.status === "case-mismatch") {
+    errors.push(
+      `public/assets/${slug}/about/landing-card.webp: casing mismatch (found "public/${landingCardLookup.actualPath}").`,
+    );
+  } else if (landingCardLookup.status !== "exact" || !landingCardLookup.isFile) {
+    errors.push(`public/assets/${slug}/about/landing-card.webp: missing required portfolio card image.`);
+  }
+
+  const slugLookup = findCaseSensitiveEntry(contentDir, [slug]);
+  if (slugLookup.status !== "exact" || !slugLookup.isDirectory) {
+    const detail =
+      slugLookup.status === "case-mismatch"
+        ? `folder casing mismatch (found "content/${slugLookup.actualPath}")`
+        : "portfolio folder does not exist";
+    errors.push(`content/${slug}: ${detail}.`);
+    return;
+  }
+
+  // 4. Every .json file in content/<slug>/ must parse, and image references must resolve to existing .webp files.
+  const slugDir = path.join(contentDir, slug);
+  const jsonFiles = collectJsonFiles(slugDir);
+  let profileParsed = null;
+
+  for (const { relPath, fullPath } of jsonFiles) {
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+    } catch (error) {
+      errors.push(`content/${slug}/${relPath}: invalid JSON — ${error.message}`);
+      continue;
+    }
+
+    if (relPath === "profile.json") {
+      profileParsed = data;
+    }
+
+    for (const ref of collectImageReferences(data)) {
+      validateImageReference({
+        slug,
+        relJsonPath: relPath,
+        keyPath: ref.keyPath,
+        value: ref.value,
+        publicDir,
+        errors,
+      });
+    }
+  }
+
+  // 5. profile.json must exist with exact casing and have name, siteName, and siteDescription.
+  const profileLookup = findCaseSensitiveEntry(slugDir, ["profile.json"]);
+  if (profileLookup.status === "case-mismatch") {
+    errors.push(
+      `content/${slug}/profile.json: filename must be lowercase "profile.json" (found "content/${slug}/${profileLookup.actualPath}").`,
+    );
+    return;
+  }
+  if (profileLookup.status !== "exact" || !profileLookup.isFile) {
+    errors.push(`content/${slug}/profile.json: missing required file.`);
+    return;
+  }
+  if (profileParsed === null) {
+    return; // Invalid JSON error already recorded above.
+  }
+
+  if (!isPlainObject(profileParsed)) {
+    errors.push(`content/${slug}/profile.json: must be a JSON object with name, siteName, and siteDescription.`);
+    return;
+  }
+
+  for (const field of REQUIRED_PROFILE_FIELDS) {
+    if (typeof profileParsed[field] !== "string" || !profileParsed[field].trim()) {
+      errors.push(`content/${slug}/profile.json: missing or empty required field "${field}".`);
+    }
+  }
 }
 
 export function checkPortfolios({
@@ -371,100 +502,10 @@ export function checkPortfolios({
     return { checkedSlugs: [], errors: [], mode };
   }
 
-  // Parse content/portfolio-order.json once when checking portfolios or order updates.
-  const orderFilePath = path.join(contentDir, "portfolio-order.json");
-  let portfolioOrder = null;
-  if (!fs.existsSync(orderFilePath)) {
-    errors.push("content/portfolio-order.json: file is missing.");
-  } else {
-    try {
-      const parsedOrder = JSON.parse(fs.readFileSync(orderFilePath, "utf8"));
-      if (!Array.isArray(parsedOrder) || parsedOrder.some((item) => typeof item !== "string" || !item.trim())) {
-        errors.push("content/portfolio-order.json: must be a JSON array of non-empty slug strings.");
-      } else {
-        portfolioOrder = parsedOrder;
-      }
-    } catch (error) {
-      errors.push(`content/portfolio-order.json: invalid JSON — ${error.message}`);
-    }
-  }
+  const portfolioOrder = loadPortfolioOrder(contentDir, errors);
 
   for (const slug of targetSlugs) {
-    // 1. Slug must be lowercase letters only.
-    if (!SLUG_PATTERN.test(slug)) {
-      errors.push(`content/${slug}: invalid slug "${slug}" — folder name must be lowercase letters only (a-z).`);
-    }
-
-    // 2. Slug must be listed in content/portfolio-order.json.
-    if (portfolioOrder && !portfolioOrder.includes(slug)) {
-      errors.push(
-        `content/portfolio-order.json: slug "${slug}" is not listed. Add "${slug}" to content/portfolio-order.json.`,
-      );
-    }
-
-    // 3. Portfolio landing card image must exist.
-    const landingCardPath = `/assets/${slug}/about/landing-card.webp`;
-    const landingCardCheck = checkCaseSensitivePublicFile(publicDir, landingCardPath);
-    if (!landingCardCheck.exists || !landingCardCheck.isFile) {
-      errors.push(
-        `public/assets/${slug}/about/landing-card.webp: missing required portfolio card image.`,
-      );
-    }
-
-    const slugDir = path.join(contentDir, slug);
-    if (!fs.existsSync(slugDir) || !fs.statSync(slugDir).isDirectory()) {
-      errors.push(`content/${slug}: portfolio folder does not exist.`);
-      continue;
-    }
-
-    // 4. Every .json file in content/<slug>/ must parse.
-    const jsonFiles = collectJsonFiles(slugDir);
-    let profileParsed = null;
-    let profileExists = false;
-
-    for (const { relPath, fullPath } of jsonFiles) {
-      let data;
-      try {
-        data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
-      } catch (error) {
-        errors.push(`content/${slug}/${relPath}: invalid JSON — ${error.message}`);
-        continue;
-      }
-
-      if (relPath === "profile.json") {
-        profileExists = true;
-        profileParsed = data;
-      }
-
-      // 5. Every image path in the JSON files points to an existing .webp file under public/.
-      const refs = collectImageReferences(data);
-      for (const ref of refs) {
-        validateImageReference({
-          slug,
-          relJsonPath: relPath,
-          keyPath: ref.keyPath,
-          value: ref.value,
-          publicDir,
-          errors,
-        });
-      }
-    }
-
-    // 6. profile.json must exist and have name, siteName, and siteDescription.
-    const profileFilePath = path.join(slugDir, "profile.json");
-    if (!fs.existsSync(profileFilePath) || !fs.statSync(profileFilePath).isFile()) {
-      errors.push(`content/${slug}/profile.json: missing required file.`);
-    } else if (profileExists) {
-      if (!isPlainObject(profileParsed)) {
-        errors.push(`content/${slug}/profile.json: must be a JSON object with name, siteName, and siteDescription.`);
-      } else {
-        for (const field of REQUIRED_PROFILE_FIELDS) {
-          if (typeof profileParsed[field] !== "string" || !profileParsed[field].trim()) {
-            errors.push(`content/${slug}/profile.json: missing or empty required field "${field}".`);
-          }
-        }
-      }
-    }
+    validateSinglePortfolio({ slug, contentDir, publicDir, portfolioOrder, errors });
   }
 
   return { checkedSlugs: targetSlugs, errors, mode };
@@ -478,9 +519,7 @@ function parseCliArgs(argv) {
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === "--help" || arg === "-h") {
-      return { help: true };
-    }
+    if (arg === "--help" || arg === "-h") return { help: true };
     if (arg === "--all") {
       all = true;
       continue;
@@ -489,25 +528,12 @@ function parseCliArgs(argv) {
       includeWorkingTree = false;
       continue;
     }
-    if (arg === "--base") {
-      const value = argv[i + 1];
-      if (!value) {
-        throw new Error("--base requires a git ref or SHA argument");
-      }
-      baseRef = value;
-      i += 1;
+    if (arg === "--base" || arg.startsWith("--base=")) {
+      baseRef = arg === "--base" ? argv[++i] : arg.slice("--base=".length);
+      if (!baseRef) throw new Error("--base requires a git ref or SHA argument");
       continue;
     }
-    if (arg.startsWith("--base=")) {
-      baseRef = arg.slice("--base=".length);
-      if (!baseRef) {
-        throw new Error("--base requires a git ref or SHA argument");
-      }
-      continue;
-    }
-    if (arg.startsWith("-")) {
-      throw new Error(`Unknown flag: ${arg}`);
-    }
+    if (arg.startsWith("-")) throw new Error(`Unknown flag: ${arg}`);
     slugs.push(arg);
   }
 
