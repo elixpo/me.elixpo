@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // The site is a static export, so a year worked out while rendering is the build year.
-// Render that in the HTML, then switch to the visitor's year once the page loads.
+// The HTML keeps the build year; in the browser the visitor's current year is used.
 const BUILD_YEAR = new Date().getFullYear();
+const subscribe = () => () => {};
+const currentYear = () => new Date().getFullYear();
+const buildYear = () => BUILD_YEAR;
 
 export default function CopyrightYear({ since }) {
-  const [year, setYear] = useState(BUILD_YEAR);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  const year = useSyncExternalStore(subscribe, currentYear, buildYear);
   return <>{since && since < year ? `${since}–${year}` : year}</>;
 }
