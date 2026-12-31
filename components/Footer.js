@@ -1,6 +1,6 @@
-export default function Footer({ profile, person }) {
-  const year = new Date().getFullYear();
+import CopyrightYear from "./CopyrightYear";
 
+export default function Footer({ profile, person }) {
   return (
     <footer className="portfolio-footer">
       <div className="portfolio-footer-top">
@@ -64,7 +64,7 @@ export default function Footer({ profile, person }) {
         </nav>
       </div>
       <div className="portfolio-footer-bottom">
-        <span>© {year} {profile.name || profile.siteName}</span>
+        <span>© <CopyrightYear /> {profile.name || profile.siteName}</span>
         <span>Published through <a href="https://elixpo.com">Elixpo</a> · <a href="https://github.com/elixpo/me.elixpo">View source</a></span>
       </div>
     </footer>
