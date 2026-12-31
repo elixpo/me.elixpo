@@ -43,7 +43,7 @@
     "gen:members": "node scripts/generate-asset.mjs members",
     "members:list": "node scripts/generate-members.mjs",
     "check:portfolios": "node scripts/check-portfolios.mjs",
-    "test": "node --test tests/check-portfolios.test.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "express": "^5.2.1",

@@ -328,6 +328,7 @@ function resolveTargetSlugs({ rootDir, contentDir, slugs, baseRef, includeWorkin
       const contentMatch = filePath.match(/^content\/([^/]+)\//);
       if (contentMatch) {
         const slug = contentMatch[1];
+        if (slug.startsWith("_")) continue;
         const slugLookup = findCaseSensitiveEntry(contentDir, [slug]);
         if (slugLookup.status === "exact" && slugLookup.isDirectory) {
           targetSlugs.add(slug);
@@ -358,7 +359,7 @@ function resolveTargetSlugs({ rootDir, contentDir, slugs, baseRef, includeWorkin
 
   const allDirs = fs
     .readdirSync(contentDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
     .map((entry) => entry.name)
     .sort();
 

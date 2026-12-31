@@ -403,6 +403,27 @@ test("git diff mode handles valid PRs, invalid PRs, renames, nested content, sha
     );
     assert.equal(run.status, 1);
     assert.match(run.stderr, /content\/dave: portfolio folder does not exist/);
+
+    // 10. PR adding content/_template/ is ignored in both diff and full check modes
+    git("checkout", "-b", "pr-template-only", baseSha);
+    writeJson(path.join(root, "content", "_template", "profile.json"), {
+      name: "Your Name",
+      siteName: "Yourname",
+      siteDescription: "One-line bio",
+    });
+    git("add", ".");
+    git("commit", "-m", "feat: add starter template");
+    run = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, "--no-working-tree", "--base", baseSha],
+      { cwd: root, encoding: "utf8" },
+    );
+    assert.equal(run.status, 0, run.stderr || run.stdout);
+    assert.match(run.stdout, /no portfolio folders changed/i);
+
+    const allWithTemplate = checkPortfolios({ rootDir: root });
+    assert.deepEqual(allWithTemplate.errors, []);
+    assert.deepEqual(allWithTemplate.checkedSlugs, ["alice"]);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
