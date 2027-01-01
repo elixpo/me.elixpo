@@ -28,7 +28,7 @@
     },
     {
       "name": "Falera · USB discovery",
-      "description": "I contributed eight merged regression tests for USB discovery, port selection and reconnection. Fake port records let the tests run without a badge.",
+      "description": "Contributed eight regression tests covering USB discovery, port selection and reconnection using simulated serial devices. The tests run without a physical badge.",
       "url": "https://github.com/elixpo/falera/pull/319",
       "topics": [
         "cli",
@@ -38,7 +38,7 @@
     },
     {
       "name": "Open Food Facts · Redirect loops",
-      "description": "I proposed a fix for asset downloads caught in redirect loops and added tests for how the Python SDK reports those failures.",
+      "description": "Fixed redirect-loop handling in the Open Food Facts Python SDK and added regression tests for asset downloads and ETag retrieval. The merged contribution resolved two reported issues.",
       "url": "https://github.com/openfoodfacts/openfoodfacts-python/pull/618",
       "topics": [
         "sdk",
@@ -53,6 +53,41 @@
       "topics": [
         "forecasting",
         "pandas"
+      ],
+      "language": "Python"
+    },
+    {
+      "name": "Falera · Store download reliability",
+      "description": "Added regression tests for App Store URL parsing, redirect handling and partial download cleanup. The tests exercise network failure scenarios without requiring a physical badge.",
+      "url": "https://github.com/elixpo/falera/pull/330",
+      "topics": [
+        "python",
+        "testing",
+        "http",
+        "unittest"
+      ],
+      "language": "Python"
+    },
+    {
+      "name": "Elixpo · Production build recovery",
+      "description": "Diagnosed a production build failure caused by unresolved merge conflict markers in the Talks page. Restored the existing implementation and verified that the production build generated all 87 static pages successfully.",
+      "url": "https://github.com/elixpo/me.elixpo/pull/76",
+      "topics": [
+        "nextjs",
+        "javascript",
+        "debugging"
+      ],
+      "language": "JavaScript"
+    },
+    {
+      "name": "Falera · CLI reconnection investigation",
+      "description": "Investigated CLI reconnection across MicroPython 1.28 and 1.29 using pseudo-terminals on macOS ARM64. Demonstrated how interpreter replacement and transport loss affect log continuity and device rediscovery.",
+      "url": "https://gist.github.com/utkarshizm/ada5445f13e3654252deb007dc420837",
+      "topics": [
+        "micropython",
+        "serial",
+        "pty",
+        "debugging"
       ],
       "language": "Python"
     }
