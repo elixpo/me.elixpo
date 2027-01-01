@@ -59,19 +59,17 @@ npm run dev
 
 Pick a **slug**: your page address, lowercase letters only (`me.elixpo.com/yourname`).
 
-1. **Copy an example.** Duplicate `content/souvik` as `content/yourname`, and `public/assets/souvik` as `public/assets/yourname`.
+1. **Copy the starter template.** Duplicate `content/_template` as `content/yourname`.
    On macOS/Linux/WSL:
    ```bash
-   cp -r content/souvik content/yourname
-   cp -r public/assets/souvik public/assets/yourname
+   cp -r content/_template content/yourname
    ```
    On Windows PowerShell:
    ```powershell
-   Copy-Item -Recurse content\souvik content\yourname
-   Copy-Item -Recurse public\assets\souvik public\assets\yourname
+   Copy-Item -Recurse content\_template content\yourname
    ```
-2. **Write your details.** Replace every value in `content/yourname/*.json` with your own, and change every `/assets/souvik/` path to `/assets/yourname/`. Only `profile.json` is required; delete the files you don't need and that page shows "Coming soon". The pages in your menu come from `menuItems` in `profile.json`; remove the ones you don't want.
-3. **Add your photos.** Replace the images in `public/assets/yourname/` with your own, keeping the same file names. The directory card is `about/landing-card.webp` (a square portrait). Images must be **WebP**: convert them at <https://squoosh.app> (pick WebP, quality about 80) or with `cwebp -q 80 in.jpg -o out.webp`.
+2. **Write your details.** Replace the placeholder values in `content/yourname/*.json` with your own. Only `profile.json` is required; delete the files you don't need and that page shows "Coming soon". The pages in your menu come from `menuItems` in `profile.json`; remove the ones you don't want.
+3. **Add your photos.** Create `public/assets/yourname/` and put your WebP images there, then update the image paths in your JSON files from `/assets/shared/...` to `/assets/yourname/...`. The directory card is `about/landing-card.webp` (a square portrait). Images must be **WebP**: convert them at <https://squoosh.app> (pick WebP, quality about 80) or with `cwebp -q 80 in.jpg -o out.webp`.
 4. **List yourself.** Add `"yourname"` to the end of `content/portfolio-order.json` (mind the comma).
 5. **Check it.** Open <http://localhost:3000/yourname> and every page in your menu.
 

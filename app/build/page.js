@@ -23,11 +23,11 @@ const steps = [
     ),
   },
   {
-    title: "Pick your slug and copy a folder",
+    title: "Pick your slug and copy the template",
     body: (
       <>
         Your slug is your page address, for example <code>me.elixpo.com/yourname</code>: lowercase letters only.
-        Copy an existing member as a starting point, for example <code>cp -r content/souvik content/yourname</code>,
+        Copy the starter template with <code>cp -r content/_template content/yourname</code>,
         then replace every value with your own.
       </>
     ),
