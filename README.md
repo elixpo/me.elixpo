@@ -44,7 +44,7 @@ Anyone can have a portfolio page here, not only Elixpo members. Hosting is free,
 `https://me.elixpo.com/yourname`.
 
 1. **Fork** this repository (or press <kbd>.</kbd> on your fork to edit in the browser; nothing to install).
-2. **Copy the example:** `content/souvik` to `content/yourname`, and `public/assets/souvik` to `public/assets/yourname`.
+2. **Copy the starter template:** `content/_template` to `content/yourname`.
 3. **Fill in your details** in the JSON files and add your photos as **WebP** files in `public/assets/yourname/`.
 4. **Open a pull request.** A maintainer reviews it, and your page goes live when it is merged.
 

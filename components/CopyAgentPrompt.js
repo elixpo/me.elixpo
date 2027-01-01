@@ -6,8 +6,8 @@ export const AGENT_PROMPT = `You are helping me add my portfolio to me.elixpo.co
 
 1. Read SETUP.md and the "Add your portfolio" section of CONTRIBUTING.md.
 2. Ask me for: my slug (lowercase letters only), full name, a one-line description, location, my links (GitHub, LinkedIn, website), a short bio, my projects (name, one line, link), and my photos.
-3. Copy content/souvik to content/<slug> and public/assets/souvik to public/assets/<slug>. Replace every value with mine and change every /assets/souvik/ path to /assets/<slug>/. Never keep Souvik's details. Delete the JSON files I have no content for, and remove those pages from "menuItems" in profile.json.
-4. Convert my photos to WebP and save them over the copied images with the same file names. about/landing-card.webp is a square portrait.
+3. Copy content/_template to content/<slug>. Replace every placeholder value with mine. Delete the JSON files I have no content for, and remove those pages from "menuItems" in profile.json.
+4. Convert my photos to WebP, save them under public/assets/<slug>/ (including about/landing-card.webp as a square portrait), and update the image paths in my JSON files to /assets/<slug>/...
 5. Add "<slug>" to the end of content/portfolio-order.json.
 6. Run npm install and npm run dev, open http://localhost:3000/<slug>, check every page in my menu, and make sure every JSON file parses.
 7. Use only details I give you: do not invent links, jobs, projects or publications. Do not change other people's folders or any other files.

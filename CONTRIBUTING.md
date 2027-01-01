@@ -14,7 +14,7 @@ through it on Windows, macOS, Linux or in the browser.
 
 1. Fork this repository, then `npm install` and `npm run dev`
    (http://localhost:3000). No keys or secrets are needed.
-2. Copy an example folder: `cp -r content/souvik content/yourname`.
+2. Copy the starter template: `cp -r content/_template content/yourname`.
    Your slug is lowercase letters only and becomes `me.elixpo.com/yourname`.
 3. Replace every value with your own. `profile.json` is the only required
    file; delete the files you don't need.

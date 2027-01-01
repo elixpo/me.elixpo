@@ -4,6 +4,8 @@ import MemberHeader from "@/components/MemberHeader";
 import Footer from "@/components/Footer";
 import { MemberBirthday } from "@/components/BirthdayCelebration";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getValidPersons().map((person) => ({ person }));
 }
