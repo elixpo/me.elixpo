@@ -36,6 +36,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check:portfolios": "node scripts/check-portfolios.mjs",
     "start": "next start",
     "deploy": "./deploy.sh build deploy",
     "optimize:media": "node scripts/optimize-deploy-media.mjs out",
