@@ -1,0 +1,60 @@
+{
+  "heading": "PROJECTS",
+  "description": "Personal projects, experiments and contributions. Each link opens the code or the relevant pull request.",
+  "heroImage": "/assets/utkarsh/portrait.webp",
+  "allProjectsUrl": "https://github.com/utkarshizm?tab=repositories",
+  "projects": [
+    {
+      "name": "Alongside",
+      "description": "An AI-powered local services marketplace with multilingual conversational booking, hybrid semantic recommendations, explainable ranking and operational analytics.",
+      "url": "https://github.com/utkarshizm/alongside",
+      "topics": [
+        "typescript",
+        "artificial-intelligence",
+        "recommendation-system",
+        "multilingual"
+      ],
+      "language": "TypeScript"
+    },
+    {
+      "name": "Falera · MicroPython reset experiments",
+      "description": "On macOS ARM64, I tested MicroPython 1.28 and 1.29. After replacing the interpreter, I could reuse the same serial connection by explicitly re-entering raw REPL.",
+      "url": "https://gist.github.com/utkarshizm/77c333fc3c36df4a63f5d82f157b673d",
+      "topics": [
+        "micropython",
+        "pyserial"
+      ],
+      "language": "Python"
+    },
+    {
+      "name": "Falera · USB discovery",
+      "description": "I contributed eight merged regression tests for USB discovery, port selection and reconnection. Fake port records let the tests run without a badge.",
+      "url": "https://github.com/elixpo/falera/pull/319",
+      "topics": [
+        "cli",
+        "unittest"
+      ],
+      "language": "Python"
+    },
+    {
+      "name": "Open Food Facts · Redirect loops",
+      "description": "I proposed a fix for asset downloads caught in redirect loops and added tests for how the Python SDK reports those failures.",
+      "url": "https://github.com/openfoodfacts/openfoodfacts-python/pull/618",
+      "topics": [
+        "sdk",
+        "http"
+      ],
+      "language": "Python"
+    },
+    {
+      "name": "sktime · Forecast timestamps",
+      "description": "I submitted a fix to preserve prediction timestamps in three forecasting metrics. The tests check the scores, dates and output labels together.",
+      "url": "https://github.com/sktime/sktime/pull/12445",
+      "topics": [
+        "forecasting",
+        "pandas"
+      ],
+      "language": "Python"
+    }
+  ]
+}
