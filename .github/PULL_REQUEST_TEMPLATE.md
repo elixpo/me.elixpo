@@ -4,7 +4,7 @@
 
 - [ ] Folder `content/<slug>/` (lowercase letters only) with at least `profile.json`
 - [ ] Slug added to the end of `content/portfolio-order.json`
-- [ ] Images are WebP in `public/assets/<slug>/`, including `about/landing-card.webp`
+- [ ] Any custom images are WebP in `public/assets/<slug>/`. The site provides a shared landing card if you leave out `about/landing-card.webp`.
 - [ ] Every page in my menu works at `localhost:3000/<slug>`
 - [ ] Only my own details, real links, and images I have the right to publish
 
