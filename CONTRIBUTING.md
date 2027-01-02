@@ -17,7 +17,9 @@ through it on Windows, macOS, Linux or in the browser.
 2. Copy the starter template: `cp -r content/_template content/yourname`.
    Your slug is lowercase letters only and becomes `me.elixpo.com/yourname`.
 3. Replace every value with your own. `profile.json` is the only required
-   file; delete the files you don't need.
+   file; delete the files you don't need. See
+   [docs/portfolio-files.md](docs/portfolio-files.md) for every supported file
+   and field.
 4. To use your own artwork, add WebP files under `public/assets/yourname/`.
    Each of these images is optional. The site uses shared artwork when your
    image is missing.
