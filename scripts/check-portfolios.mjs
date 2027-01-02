@@ -13,6 +13,7 @@ import { pathToFileURL } from "node:url";
 
 const SLUG_PATTERN = /^[a-z]+$/;
 const REQUIRED_PROFILE_FIELDS = ["name", "siteName", "siteDescription"];
+const SHARED_LANDING_CARD = "assets/shared/landing-card.webp";
 const IMAGE_EXTENSIONS_RE = /\.(?:webp|png|jpe?g|gif|svg|avif|bmp|ico)$/i;
 const LOCAL_PATH_PREFIX_RE = /^(?:\/assets\/|assets\/|public\/|\/images\/|\.\/|\.\.\/)/i;
 
@@ -314,8 +315,9 @@ function resolveTargetSlugs({ rootDir, contentDir, slugs, baseRef, includeWorkin
     return { targetSlugs: [...new Set(slugs)], portfolioOrderChanged: false, mode: "explicit" };
   }
 
-  if (baseRef) {
-    const changed = getChangedEntriesSinceBase(rootDir, baseRef, includeWorkingTree);
+  const changed = baseRef ? getChangedEntriesSinceBase(rootDir, baseRef, includeWorkingTree) : null;
+  // A change to the fallback can affect portfolios outside the PR diff.
+  if (changed && !changed.has(`public/${SHARED_LANDING_CARD}`)) {
     const targetSlugs = new Set();
     let portfolioOrderChanged = false;
 
@@ -403,14 +405,19 @@ function validateSinglePortfolio({ slug, contentDir, publicDir, portfolioOrder, 
     );
   }
 
-  // 3. Portfolio landing card image must exist with exact casing.
+  // 3. Use the shared landing card when the portfolio has no custom card.
   const landingCardLookup = findCaseSensitiveEntry(publicDir, ["assets", slug, "about", "landing-card.webp"]);
   if (landingCardLookup.status === "case-mismatch") {
     errors.push(
       `public/assets/${slug}/about/landing-card.webp: casing mismatch (found "public/${landingCardLookup.actualPath}").`,
     );
-  } else if (landingCardLookup.status !== "exact" || !landingCardLookup.isFile) {
-    errors.push(`public/assets/${slug}/about/landing-card.webp: missing required portfolio card image.`);
+  } else if (landingCardLookup.status === "exact" && !landingCardLookup.isFile) {
+    errors.push(`public/assets/${slug}/about/landing-card.webp: expected a file.`);
+  } else if (landingCardLookup.status === "missing") {
+    const fallback = findCaseSensitiveEntry(publicDir, SHARED_LANDING_CARD.split("/"));
+    if (fallback.status !== "exact" || !fallback.isFile) {
+      errors.push(`public/assets/${slug}/about/landing-card.webp: missing, and public/${SHARED_LANDING_CARD} is unavailable.`);
+    }
   }
 
   const slugLookup = findCaseSensitiveEntry(contentDir, [slug]);

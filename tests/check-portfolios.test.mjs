@@ -223,6 +223,52 @@ test("missing landing-card.webp or uppercase landing-card.WEBP fails clearly", (
   }
 });
 
+test("a profile-only portfolio can use the shared landing card", () => {
+  const root = makeTempWorkspace();
+  try {
+    writeJson(path.join(root, "content", "portfolio-order.json"), ["alice"]);
+    const profilePath = path.join(root, "content", "alice", "profile.json");
+    const profile = { name: "Alice", siteName: "Alice", siteDescription: "Example portfolio" };
+    writeJson(profilePath, profile);
+    writeDummyFile(path.join(root, "public", "assets", "shared", "landing-card.webp"));
+
+    assert.deepEqual(checkPortfolios({ rootDir: root }).errors, []);
+
+    writeJson(profilePath, { ...profile, image: "/assets/alice/about/my-card.webp" });
+    const { errors } = checkPortfolios({ rootDir: root });
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /image .*my-card\.webp.* does not exist/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("removing the shared landing card rechecks portfolios that use it in diff mode", () => {
+  const root = makeTempWorkspace();
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+  try {
+    git("init", "-b", "main");
+    git("config", "user.name", "Tester");
+    git("config", "user.email", "tester@example.com");
+    seedValidPortfolio(root, "alice");
+    seedValidPortfolio(root, "bob", { order: ["alice", "bob"] });
+    fs.unlinkSync(path.join(root, "public", "assets", "alice", "about", "landing-card.webp"));
+    const sharedCardPath = "public/assets/shared/landing-card.webp";
+    writeDummyFile(path.join(root, sharedCardPath));
+    git("add", ".");
+    git("commit", "-m", "base main");
+    const baseRef = git("rev-parse", "HEAD");
+    git("rm", sharedCardPath);
+    git("commit", "-m", "remove shared landing card");
+
+    const { errors } = checkPortfolios({ rootDir: root, baseRef, includeWorkingTree: false });
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /public\/assets\/alice\/about\/landing-card\.webp.*public\/assets\/shared\/landing-card\.webp/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("image path checks catch nested assets, uppercase extensions, missing files, external URLs, backslashes, and case mismatches", () => {
   const root = makeTempWorkspace();
   try {
